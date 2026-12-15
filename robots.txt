@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /salik-admin/
+
+Sitemap: https://salikprojectuk.org/sitemap.xml
