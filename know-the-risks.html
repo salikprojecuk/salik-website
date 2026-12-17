@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Know the Risks. | The Salik Project UK</title>
+  <meta name="description" content="An interactive guide to 14 drugs and substances young people in the UK actually encounter — what they are, how they're taken, and what they really do, checked against FRANK, NHS Digital and official UK sources." />
+  <link rel="canonical" href="https://salikprojectuk.org/know-the-risks.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600;700&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bar-height: 42px;
+      --topbar-height: 28px;
+      --gold: #8B6914;
+      --amber: #E8A030;
+      --orange: #D4611A;
+      --dark: #0A0A0A;
+      --dark2: #111111;
+      --dark3: #1A1A1A;
+      --dark4: #222222;
+      --offwhite: #F5F0E8;
+      --white: #FFFFFF;
+      --grey: #888888;
+      --lightgrey: #EEEEEE;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --max: 1200px;
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: calc(var(--topbar-height) + var(--bar-height)); left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 70px;
+      background: #000000;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,146,42,0.15);
+      transition: background 0.3s, top 0.3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 55px;
+      width: 55px;
+      object-fit: contain;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span { color: #C9A84C; }
+    .nav-logo-tagline { font-family: var(--font-sans); font-size: 11px; color: var(--gold); letter-spacing: 0.04em; line-height: 1; margin-top: 2px; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      margin-right: 120px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: calc(var(--topbar-height) + var(--bar-height) + 70px); left: 0; right: 0;
+      background: var(--dark2);
+      border-bottom: 1px solid rgba(201,146,42,0.2);
+      padding: 1.5rem 2rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .mobile-socials {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .mobile-socials a { color: rgba(255,255,255,0.6); font-size: 1.1rem; border: none; }
+    .mobile-socials a:hover { color: var(--gold); }
+
+    /* ── NAV DROPDOWN ── */
+    .nav-has-dropdown { position: relative; }
+
+    .nav-dropdown-trigger {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-dropdown-chevron {
+      font-size: 0.55rem;
+      opacity: 0.55;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .nav-has-dropdown:hover .nav-dropdown-chevron,
+    .nav-has-dropdown:focus-within .nav-dropdown-chevron {
+      transform: rotate(180deg);
+      opacity: 1;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: #111111;
+      border: 1px solid rgba(201,146,42,0.22);
+      border-radius: var(--radius);
+      padding: 0.6rem 0;
+      min-width: 240px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease 0.25s, transform 0.18s ease 0.25s, visibility 0.18s ease 0.25s;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+      z-index: 200;
+    }
+
+    .nav-has-dropdown:hover .nav-dropdown,
+    .nav-has-dropdown:focus-within .nav-dropdown,
+    .nav-has-dropdown.force-open .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+      transition-delay: 0s;
+    }
+
+    .nav-dropdown a {
+      display: block;
+      padding: 0.65rem 1.2rem;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-dropdown a:hover { color: var(--gold); background: rgba(201,146,42,0.06); }
+
+    /* Mobile dropdown */
+    .mobile-dropdown-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.8);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.5rem 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .mobile-dropdown-trigger:hover { color: var(--gold); }
+
+    .mobile-dropdown-chevron {
+      font-size: 0.6rem;
+      opacity: 0.5;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .mobile-dropdown-trigger[aria-expanded="true"] .mobile-dropdown-chevron {
+      transform: rotate(180deg);
+    }
+
+    .mobile-dropdown-items {
+      display: none;
+      flex-direction: column;
+      padding: 0.3rem 0 0.5rem 1rem;
+    }
+
+    .mobile-dropdown-items.open { display: flex; }
+
+    .mobile-dropdown-items a {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.82rem;
+      padding: 0.45rem 0;
+      border-bottom: none;
+      letter-spacing: 0.06em;
+    }
+
+    .mobile-dropdown-items a:hover { color: var(--gold); background: none; }
+
+    /* ── PAGE HERO ── */
+    .page-hero { padding-top: calc(var(--topbar-height) + var(--bar-height) + 70px); background: linear-gradient(160deg, #0f0a00 0%, var(--dark) 60%); position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,146,42,0.06) 0%, transparent 70%); pointer-events: none; }
+    .page-hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(201,146,42,0.3), transparent); }
+    .page-hero-inner { max-width: var(--max); margin: 0 auto; padding: 40px 2rem; width: 100%; }
+    .page-hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; }
+    .page-hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+    .page-hero-title { font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700; line-height: 1.05; max-width: 800px; margin-bottom: 1rem; color: #fff; }
+    .page-hero-title em { font-style: italic; color: var(--gold); }
+    .page-hero-tagline { font-family: var(--font-serif); font-size: clamp(1rem, 2vw, 1.2rem); font-style: italic; color: rgba(255,255,255,0.6); font-weight: 400; max-width: 640px; line-height: 1.6; }
+
+    /* ── RESOURCES SECTION (dark, matches resource-hub.html's fact-sheet area) ── */
+    .resources-section { background: var(--dark); padding: 4rem 2rem 6rem; }
+    .resources-inner { max-width: var(--max); margin: 0 auto; }
+    .resources-intro { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8b7a5a; margin-bottom: 2rem; display: flex; align-items: center; gap: 12px; }
+    .resources-intro::after { content: ''; flex: 1; height: 1px; background: rgba(201,146,42,0.25); }
+
+    /* ── EMERGENCY ── */
+    .emergency { background: linear-gradient(135deg, #1A0800, #0A0A0A); border-top: 1px solid rgba(201,146,42,0.2); border-bottom: 1px solid rgba(201,146,42,0.2); padding: 40px 2rem; }
+    .emergency-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .emergency-left { display: flex; align-items: center; gap: 1.5rem; }
+    .emergency-icon { width: 56px; height: 56px; background: rgba(201,146,42,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.4rem; flex-shrink: 0; }
+    .emergency-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+    .emergency-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+    .emergency-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .emergency-link { display: flex; align-items: center; gap: 8px; background: rgba(201,146,42,0.1); border: 1px solid rgba(201,146,42,0.25); color: var(--gold); padding: 10px 18px; border-radius: var(--radius); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: background 0.2s; }
+    .emergency-link:hover { background: rgba(201,146,42,0.2); }
+
+    /* ── FOOTER ── */
+    footer { background: #050505; border-top: 1px solid rgba(255,255,255,0.05); padding: 3rem 2rem 2rem; }
+    .footer-grid { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
+    .footer-brand img { height: 50px; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 280px; margin-bottom: 1.5rem; }
+    .footer-socials { display: flex; gap: 1rem; }
+    .footer-socials a { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+    .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-newsletter { margin-top: 1.5rem; }
+    .footer-newsletter-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.6rem; display: block; }
+    .footer-newsletter-form { display: flex; }
+    .footer-newsletter-form input[type="email"] { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-right: none; border-radius: var(--radius) 0 0 var(--radius); padding: 9px 12px; color: var(--white); font-family: var(--font-sans); font-size: 0.8rem; outline: none; transition: border-color 0.2s; min-width: 0; }
+    .footer-newsletter-form input[type="email"]:focus { border-color: var(--gold); }
+    .footer-newsletter-form input[type="email"]::placeholder { color: rgba(255,255,255,0.22); }
+    .footer-newsletter-form button { background: var(--gold); color: var(--dark); border: none; border-radius: 0 var(--radius) var(--radius) 0; padding: 9px 14px; font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; white-space: nowrap; }
+    .footer-newsletter-form button:hover { background: var(--amber); }
+    .footer-bottom { max-width: var(--max); margin: 0 auto; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+    .footer-legal-line { font-size: 0.72rem; color: rgba(255,255,255,0.18) !important; margin-top: 2px; }
+    .footer-bottom a { color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
+    .footer-bottom a:hover { color: var(--gold); }
+    .footer-policies { display: flex; gap: 1.5rem; }
+
+    /* ── CRISIS BAR ── */
+    .crisis-bar { position: fixed; top: var(--topbar-height); left: 0; right: 0; z-index: 200; height: var(--bar-height); background: #150303; border-bottom: 1px solid rgba(180,40,40,0.28); display: flex; align-items: center; justify-content: center; padding: 0 3rem; }
+    .crisis-bar-text { font-size: 0.78rem; color: rgba(255,255,255,0.8); text-align: center; }
+    .crisis-bar-text strong { color: rgba(255,255,255,0.95); font-weight: 500; }
+    .crisis-bar-text a { color: #e07878; font-weight: 500; text-decoration: none; }
+    .crisis-bar-text a:hover { text-decoration: underline; }
+    .crisis-bar-close { position: absolute; right: 0.8rem; background: none; border: none; color: rgba(255,255,255,0.35); font-size: 1.1rem; cursor: pointer; padding: 6px 8px; }
+    .crisis-bar-close:hover { color: rgba(255,255,255,0.75); }
+    .crisis-short { display: none; }
+
+    /* ── QUICK EXIT ── */
+    .quick-exit { position: fixed; top: calc(var(--bar-height) + 80px); right: 1.2rem; z-index: 300; background: rgba(16,16,16,0.9); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 5px 11px; font-family: var(--font-sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(10px); }
+    .quick-exit:hover { background: rgba(36,36,36,0.96); color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: flex; } }
+    @media (max-width: 600px) { :root { --bar-height: 64px; } .crisis-full { display: none; } .crisis-short { display: inline; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  </style>
+  <style>.nav-has-dropdown.nav-js-open .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);transition-delay:0s;}</style>
+<style>@media (max-width: 1040px) { :root { --bar-height: 64px; } }</style>
+<style>/* mobile nav fixes */@media (max-width: 768px) { .nav-socials-wrap { display: none !important; } .nav-logo-text-wrap { display: none; } .quick-exit { top: calc(var(--topbar-height) + var(--bar-height) + 78px); } }</style>
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="readability.css">
+<style>
+/* ===== Interactive drug explorer ("sx-" = Salik eXplorer, namespaced to avoid clashing with site classes) ===== */
+.sx-wrap {
+  --sx-cream: #FFF8EE;
+  --sx-paper: #FFFFFF;
+  --sx-ink: #1F1409;
+  --sx-ink-soft: #5B4A33;
+  --sx-line: rgba(31,20,9,0.12);
+  --sx-cannabinoid: #7C9A4A;
+  --sx-dissociative: #3E8E8A;
+  --sx-stimulant: #D9573F;
+  --sx-depressant: #3B5B8C;
+  --sx-opioid: #C08A2E;
+  --sx-psychedelic: #7A4A8C;
+}
+.sx-intro { max-width: 760px; margin: 0 auto 1.8rem; }
+.sx-intro p.card-desc { max-width: 760px; margin-bottom: 1.2rem; }
+.sx-stat {
+  display: block; background: var(--sx-paper); color: var(--sx-ink-soft); border: 2px solid var(--sx-line);
+  border-radius: 10px; padding: 0.9rem 1.2rem; font-size: 0.92rem; line-height: 1.6; margin: 0 0 1.4rem;
+  font-family: var(--font-sans);
+}
+.sx-stat strong { color: var(--sx-ink); }
+.sx-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin: 0 0 0.6rem; }
+.sx-legend-item {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.78rem; font-weight: 700; color: var(--sx-ink); text-transform: none; letter-spacing: 0;
+  background: var(--sx-paper); border: 2px solid var(--sx-line);
+  padding: 6px 13px 6px 10px; border-radius: 99px;
+}
+.sx-legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sx-sound-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--sx-paper); border: 2px solid var(--sx-line); color: var(--sx-ink);
+  font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 99px; text-transform: none; letter-spacing: 0;
+  cursor: pointer; margin: 0.4rem 0 2rem; font-family: var(--font-sans);
+}
+.sx-sound-toggle:hover { border-color: var(--gold); }
+
+.sx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-flow: dense;
+  gap: 1.1rem;
+}
+.sx-tile {
+  position: relative;
+  background: var(--sx-paper);
+  border: 2px solid var(--sx-line);
+  border-radius: 14px;
+  padding: 1.3rem 1rem 1.15rem;
+  text-align: center;
+  cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+  box-shadow: 0 3px 0 var(--sx-line);
+  opacity: 0;
+  --sx-tile-rot: 0deg;
+  transform: translateY(14px) scale(0.96) rotate(var(--sx-tile-rot));
+  animation: sxTileIn 0.5s cubic-bezier(.22,1,.36,1) forwards;
+  transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease, border-color 0.2s ease, z-index 0s;
+  font-family: var(--font-sans);
+}
+.sx-tile::before {
+  content: ""; position: absolute; top: 0; left: 14px; right: 14px; height: 6px;
+  border-radius: 0 0 6px 6px; background: var(--sx-cat-color);
+}
+.sx-tile:hover, .sx-tile:focus-visible {
+  transform: translateY(-5px) scale(1.045) rotate(0deg);
+  border-color: var(--sx-cat-color);
+  box-shadow: 0 10px 0 -4px var(--sx-line), 0 14px 22px rgba(0,0,0,0.35);
+  z-index: 2;
+}
+.sx-tile:active { transform: translateY(-1px) scale(0.99) rotate(0deg); }
+@keyframes sxTileIn { to { opacity: 1; transform: translateY(0) scale(1) rotate(var(--sx-tile-rot)); } }
+
+.sx-tile.sx-size-lg {
+  grid-column: span 2;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 1.1rem;
+  padding: 1.5rem 1.6rem;
+}
+.sx-tile.sx-size-lg .sx-tile-badge { margin-top: 0; width: 130px; height: 130px; }
+.sx-tile.sx-size-lg .sx-tile-badge img { width: 92px; height: 92px; }
+.sx-tile.sx-size-lg .sx-tile-text { display: flex; flex-direction: column; gap: 0.3rem; }
+.sx-tile.sx-size-lg .sx-tile-name { font-size: 1.4rem; }
+.sx-tile.sx-size-lg .sx-tile-cat { font-size: 0.86rem; }
+
+.sx-tile-badge {
+  width: 88px; height: 88px; border-radius: 50%;
+  background: var(--sx-cat-tint);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 0.3rem; flex-shrink: 0;
+}
+.sx-tile-badge img { width: 62px; height: 62px; object-fit: contain; }
+.sx-tile-name { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.05rem; line-height: 1.2; color: var(--sx-ink); }
+.sx-tile-cat { font-size: 0.78rem; font-weight: 700; color: var(--sx-cat-color); text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 560px) {
+  .sx-tile.sx-size-lg { grid-column: span 1; flex-direction: column; text-align: center; justify-content: center; padding: 1.3rem 1rem 1.15rem; }
+  .sx-tile.sx-size-lg .sx-tile-badge { width: 88px; height: 88px; margin-top: 0.3rem; }
+  .sx-tile.sx-size-lg .sx-tile-badge img { width: 62px; height: 62px; }
+  .sx-tile.sx-size-lg .sx-tile-name { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-tile { animation: none; opacity: 1; transform: none; transition: none; }
+  .sx-tile:hover, .sx-tile:focus-visible, .sx-tile:active { transform: none; }
+  .sx-card { animation: none; }
+}
+
+.sx-note { color: #6B5A3E; font-size: 0.85rem; margin-top: 2.2rem; line-height: 1.6; }
+.sx-note strong { color: #1F1409; }
+.sx-note a { color: var(--gold); }
+
+/* ── Card / modal ── */
+.sx-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 1.2rem; z-index: 500; }
+.sx-scrim.open { display: flex; }
+.sx-card {
+  background: var(--sx-paper); border-radius: 20px; max-width: 500px; width: 100%; max-height: 88vh; overflow-y: auto;
+  padding: 0 0 2rem; position: relative; box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+  animation: sxCardIn 0.25s cubic-bezier(.2,.8,.2,1); font-family: var(--font-sans); color: var(--sx-ink);
+}
+@keyframes sxCardIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@media (max-width: 640px) { .sx-scrim { align-items: flex-end; padding: 0; } .sx-card { border-radius: 20px 20px 0 0; max-height: 90vh; } }
+.sx-card-head { background: var(--sx-cat-color); border-radius: 20px 20px 0 0; padding: 1.8rem 1.8rem 1.4rem; position: relative; color: #fff; }
+@media (max-width: 640px) { .sx-card-head { border-radius: 20px 20px 0 0; } }
+.sx-card-badge { width: 64px; height: 64px; border-radius: 16px; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; margin-bottom: 0.9rem; }
+.sx-card-badge img { width: 44px; height: 44px; object-fit: contain; }
+.sx-card-close { position: absolute; top: 1.2rem; right: 1.2rem; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(255,255,255,0.28); color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.sx-card-close:hover { background: rgba(255,255,255,0.4); }
+.sx-card-cat { display: inline-block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.02em; background: rgba(255,255,255,0.25); padding: 4px 11px; border-radius: 99px; margin-bottom: 0.6rem; }
+.sx-card-head h2 { font-family: 'Baloo 2', sans-serif; font-size: 1.9rem; margin-bottom: 0.2rem; font-weight: 800; }
+.sx-card-head .sx-street { color: rgba(255,255,255,0.9); font-size: 0.96rem; }
+.sx-card-body { padding: 1.3rem 1.8rem 0; }
+.sx-card-section { margin-bottom: 1.2rem; }
+.sx-card-section h3 { font-size: 0.82rem; font-weight: 800; color: var(--sx-cat-color); margin-bottom: 0.35rem; text-transform: none; letter-spacing: 0; }
+.sx-card-section p { margin: 0; color: var(--sx-ink); font-size: 1rem; line-height: 1.65; }
+.sx-card-harm { background: var(--sx-cat-tint); border: 2px solid var(--sx-cat-color); padding: 0.9rem 1.1rem; border-radius: 14px; font-size: 0.96rem; line-height: 1.6; color: var(--sx-ink); }
+.sx-card-source { font-size: 0.78rem; color: var(--sx-ink-soft); margin-top: 0.3rem; }
+.sx-card-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+.sx-card-link { display: inline-flex; align-items: center; gap: 6px; background: var(--sx-ink); color: #fff; font-weight: 700; font-size: 0.92rem; padding: 12px 20px; border-radius: 99px; text-decoration: none; text-transform: none; letter-spacing: 0; }
+.sx-card-link:hover { background: var(--gold); color: #fff; }
+.sx-card-link.sx-secondary { background: transparent; color: var(--sx-ink); border: 2px solid var(--sx-line); }
+.sx-card-link.sx-secondary:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+</style>
+</head>
+<body>
+
+  <div class="social-topbar" style="background:#111;padding:4px 24px 4px 24px;padding-right:80px;display:flex;justify-content:flex-end;align-items:center;gap:16px;position:fixed;top:0;left:0;right:0;z-index:250;">
+    <a href="https://www.instagram.com/salikprojectuk?igsh=bTh0cjhuMXA4YjUy&utm_source=qr" target="_blank" style="color:#C9A84C;font-size:1rem;"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com/salikprojectuk" target="_blank" style="color:#C9A84C;font-size:1rem;"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.tiktok.com/@salikprojectuk?_r=1&_t=ZT-96y74IeOo17" target="_blank" style="color:#C9A84C;font-size:1rem;"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.linkedin.com/company/the-salik-project-uk/?viewAsMember=true" target="_blank" style="color:#C9A84C;font-size:1rem;"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://www.youtube.com/@SalikProjectUK/shorts" target="_blank" style="color:#C9A84C;font-size:1rem;"><i class="fab fa-youtube"></i></a>
+    <a href="https://wa.me/447493297006" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp" style="color:#C9A84C;font-size:1rem;"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div class="social-tab" aria-label="Social media links">
+    <a href="https://www.instagram.com/salikprojectuk?igsh=bTh0cjhuMXA4YjUy&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.facebook.com/salikprojectuk" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.tiktok.com/@salikprojectuk?_r=1&_t=ZT-96y74IeOo17" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.linkedin.com/company/the-salik-project-uk/?viewAsMember=true" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="https://www.youtube.com/@SalikProjectUK/shorts" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://wa.me/447493297006" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <!-- CRISIS BAR -->
+  <div class="crisis-bar" id="crisisBar" role="alert" aria-live="polite">
+    <p class="crisis-bar-text">
+      <span class="crisis-full"><strong>Need help now?</strong> <a class="crisis-btn" href="tel:03001236600" aria-label="Call FRANK, free, 24 hours: 0300 123 6600">FRANK <small>0300 123 6600</small></a> <a class="crisis-btn" href="tel:116123" aria-label="Call Samaritans, free, 24 hours: 116 123">Samaritans <small>116 123</small></a> <a class="crisis-btn" href="tel:08088082008" aria-label="Call Muslim Youth Helpline, free, 4pm to 10pm: 0808 808 2008">Muslim Youth Helpline <small>0808 808 2008</small></a></span>
+      <span class="crisis-short">FRANK: <a href="tel:03001236600">0300 123 6600</a> &nbsp;&middot;&nbsp; Samaritans: <a href="tel:116123">116 123</a><br />Muslim Youth Helpline: <a href="tel:08088082008">0808 808 2008</a></span>
+    </p>
+    <button class="crisis-bar-close" onclick="dismissCrisisBar()" aria-label="Dismiss this message">&times;</button>
+  </div>
+
+  <!-- QUICK EXIT -->
+  <button class="quick-exit" onclick="quickExit()" aria-label="Quick exit — leaves this page immediately">Quick Exit &#8599;</button>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="logo-transparent.png" alt="The Salik Project UK logo" />
+      <div class="nav-logo-text-wrap"><span class="nav-logo-text">THE <span>SALIK</span> PROJECT UK</span><span class="nav-logo-tagline">Fighting Addiction Together</span></div>
+    </a>
+    <span class="nav-mobile-title" aria-hidden="true">THE <span>SALIK</span> PROJECT UK</span>
+    <ul class="nav-links">
+      <li class="nav-has-dropdown">
+        <a href="about.html" class="nav-dropdown-trigger" aria-haspopup="true">
+          About <i class="fas fa-chevron-down nav-dropdown-chevron"></i>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="mission.html" role="menuitem">Our approach</a>
+          <a href="about.html#team" role="menuitem">Our team</a>
+          <a href="index.html#work" role="menuitem">Our work</a>
+        </div>
+      </li>
+      <li class="nav-has-dropdown">
+        <a href="get-support.html" class="nav-dropdown-trigger" aria-haspopup="true">
+          Get help <i class="fas fa-chevron-down nav-dropdown-chevron"></i>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="get-support.html#individual" role="menuitem">Help for myself</a>
+          <a href="get-support.html#family" role="menuitem">Help for a family member</a>
+          <a href="get-support.html#professional" role="menuitem">Help for a professional</a>
+          <a href="local-services.html" role="menuitem">Local services</a>
+        </div>
+      </li>
+      <li class="nav-has-dropdown">
+        <a href="index.html#resources" class="nav-dropdown-trigger active" aria-haspopup="true">
+          Resources <i class="fas fa-chevron-down nav-dropdown-chevron"></i>
+        </a>
+        <div class="nav-dropdown" role="menu">
+          <a href="research.html" role="menuitem">Our research</a>
+          <a href="resource-hub.html" role="menuitem">Resource hub</a>
+          <a href="know-the-risks.html" role="menuitem">Know the risks</a>
+          <a href="newsletters.html" role="menuitem">Newsletters</a>
+        </div>
+      </li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="posts/recovery-employment-support-rochdale-oldham.html">Employment support</a></li>
+      <li><a href="https://salik-quiz.netlify.app">Take our quiz</a></li>
+      <li><a href="emergency-contacts.html" style="color:var(--amber);font-weight:500;">Emergency contacts</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-dropdown-trigger" onclick="toggleAboutMobile(this)" aria-expanded="false">
+      About <i class="fas fa-chevron-down mobile-dropdown-chevron"></i>
+    </button>
+    <div class="mobile-dropdown-items" id="mobileAboutMenu">
+      <a href="mission.html" onclick="toggleMenu()">Our Approach</a>
+      <a href="about.html#team" onclick="toggleMenu()">Our Team</a>
+      <a href="index.html#work" onclick="toggleMenu()">Our Work</a>
+    </div>
+    <button class="mobile-dropdown-trigger" onclick="toggleGetHelpMobile(this)" aria-expanded="false">
+      Get Help <i class="fas fa-chevron-down mobile-dropdown-chevron"></i>
+    </button>
+    <div class="mobile-dropdown-items" id="mobileGetHelpMenu">
+      <a href="get-support.html#individual" onclick="toggleMenu()">Help for Myself</a>
+      <a href="get-support.html#family" onclick="toggleMenu()">Help for a Family Member</a>
+      <a href="get-support.html#professional" onclick="toggleMenu()">Help for a Professional</a>
+      <a href="local-services.html" onclick="toggleMenu()">Local Services</a>
+    </div>
+    <button class="mobile-dropdown-trigger" onclick="toggleResourcesMobile(this)" aria-expanded="false">
+      Resources <i class="fas fa-chevron-down mobile-dropdown-chevron"></i>
+    </button>
+    <div class="mobile-dropdown-items" id="mobileResourcesMenu">
+      <a href="research.html" onclick="toggleMenu()">Our Research</a>
+      <a href="resource-hub.html" onclick="toggleMenu()">Resource Hub</a>
+      <a href="know-the-risks.html" onclick="toggleMenu()">Know the Risks</a>
+      <a href="newsletters.html" onclick="toggleMenu()">Newsletters</a>
+    </div>
+    <a href="blog.html" onclick="toggleMenu()">Blog</a>
+    <a href="events.html" onclick="toggleMenu()">Events</a>
+    <a href="posts/recovery-employment-support-rochdale-oldham.html" onclick="toggleMenu()">Employment Support</a>
+    <a href="https://salik-quiz.netlify.app" onclick="toggleMenu()">Take Our Quiz</a>
+    <a href="emergency-contacts.html" onclick="toggleMenu()" style="color:var(--amber)">Emergency Contacts</a>
+    <div class="mobile-socials">
+      <a href="#" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Follow us on Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="#" aria-label="Follow us on TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="#" aria-label="Follow us on LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="#" aria-label="Follow us on YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-hero-eyebrow">Resources &amp; Education</p>
+      <h1 class="page-hero-title">Know the <em>Risks.</em></h1>
+      <p class="page-hero-tagline">Tap anything below &mdash; no lecture, just what it is, how people take it, and what it really does to you. Checked against FRANK, DrugWise, NHS Digital and official UK drug-safety research.</p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE EXPLORER -->
+  <section class="resources-section sx-wrap">
+    <div class="resources-inner">
+      <div class="sx-intro">
+        <span class="sx-stat">The research barely sees our community &mdash; not because addiction isn't here, but because stigma keeps it hidden and under-studied. That silence is exactly what Salik exists to break. <span style="opacity:.75">(Northumbria University, ACMD Drug Use in Ethnic Minority Groups 2026)</span></span>
+        <div class="sx-legend" id="sxLegend"></div>
+        <button class="sx-sound-toggle" id="sxSoundToggle" type="button" aria-pressed="true">&#128266; Sound on</button>
+      </div>
+
+      <p class="resources-intro" id="know-the-risks">14 drugs &amp; substances &mdash; tap to explore</p>
+      <div class="sx-grid" id="sxGrid"></div>
+
+      <p class="sx-note">Illustrations and facts researched against official UK sources (FRANK, DrugWise, ACMD, NHS Digital, University of Bath) and reviewed December 2026. <strong>Fully keyboard accessible, respects reduced-motion settings.</strong> Every fact sheet can also be downloaded as a standalone, printable PDF &mdash; see <a href="resource-hub.html#fact-sheets" style="color:var(--gold)">Resource Hub</a>.</p>
+    </div>
+  </section>
+
+  <div class="sx-scrim" id="sxScrim">
+    <div class="sx-card" id="sxCard" role="dialog" aria-modal="true">
+      <button class="sx-card-close" id="sxCardClose" aria-label="Close">&times;</button>
+      <div id="sxCardBody"></div>
+    </div>
+  </div>
+
+  <!-- EMERGENCY CONTACTS -->
+  <div class="emergency">
+    <div class="emergency-inner">
+      <div class="emergency-left">
+        <div class="emergency-icon"><i class="fas fa-phone-alt"></i></div>
+        <div>
+          <div class="emergency-title">Need urgent support?</div>
+          <div class="emergency-desc">We are not a crisis service &mdash; but help is available right now.</div>
+        </div>
+      </div>
+      <div class="emergency-links">
+        <a href="tel:116123" class="emergency-link"><i class="fas fa-phone"></i> Samaritans: 116 123</a>
+        <a href="tel:03001236600" class="emergency-link"><i class="fas fa-phone"></i> FRANK: 0300 123 6600</a>
+        <a href="tel:999" class="emergency-link" style="border-color:rgba(255,80,80,0.4);color:#FF8080;background:rgba(255,80,80,0.08)"><i class="fas fa-ambulance"></i> Emergency: 999</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo-transparent.png" alt="The Salik Project UK" />
+        <p>Supporting South Asian individuals in recovery and the families who walk alongside them. Reducing stigma through education, culturally informed signposting and grassroots research.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Follow us on Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Follow us on TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" aria-label="Follow us on LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="#" aria-label="Follow us on YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="footer-newsletter">
+          <span class="footer-newsletter-label">Stay updated</span>
+          <form class="footer-newsletter-form" name="newsletter-footer" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="newsletter-footer" />
+            <input type="text" name="bot-field" style="display:none" autocomplete="off" />
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" name="email" placeholder="your@email.com" aria-label="Email address" />
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#work">Our Work</a></li>
+          <li><a href="index.html#resources">Resources</a></li>
+          <li><a href="index.html#blog">Blog</a></li>
+          <li><a href="index.html#media">Media</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="emergency-contacts.html" style="color:var(--amber)">Emergency Contacts</a></li>
+          <li><a href="get-support.html">Get Support</a></li>
+          <li><a href="local-services.html">Local Services</a></li>
+          <li><a href="resource-hub.html">Resource Hub</a></li>
+          <li><a href="know-the-risks.html">Know the Risks</a></li>
+          <li><a href="faqs.html">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Organisation</h4>
+        <ul>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="safeguarding.html">Safeguarding Policy</a></li>
+          <li><a href="equality-diversity.html">Equality &amp; Diversity</a></li>
+          <li><a href="gdpr.html">GDPR Statement</a></li>
+          <li><a href="cookies.html">Cookie Policy</a></li>
+          <li><a href="complaints.html">Complaints Procedure</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <p>&copy; 2026 The Salik Project UK CIC. All rights reserved.</p>
+        <p class="footer-legal-line">The Salik Project UK CIC | Community Interest Company No. 16685087 | Not a registered charity.</p>
+        <p class="footer-legal-line">This project is funded by Action Together through the Rochdale Communities Fund.</p>
+      </div>
+      <div class="footer-policies">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="safeguarding.html">Safeguarding</a>
+        <a href="cookies.html">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const SX_CATS = {
+    cannabinoid: { label: 'Cannabinoids', color: 'var(--sx-cannabinoid)', hex: '#7C9A4A', tint: 'rgba(124,154,74,0.14)' },
+    dissociative:{ label: 'Dissociatives', color: 'var(--sx-dissociative)', hex: '#3E8E8A', tint: 'rgba(62,142,138,0.14)' },
+    stimulant:   { label: 'Stimulants', color: 'var(--sx-stimulant)', hex: '#D9573F', tint: 'rgba(217,87,63,0.14)' },
+    depressant:  { label: 'Depressants', color: 'var(--sx-depressant)', hex: '#3B5B8C', tint: 'rgba(59,91,140,0.14)' },
+    opioid:      { label: 'Opioids', color: 'var(--sx-opioid)', hex: '#C08A2E', tint: 'rgba(192,138,46,0.14)' },
+    psychedelic: { label: 'Psychedelics', color: 'var(--sx-psychedelic)', hex: '#7A4A8C', tint: 'rgba(122,74,140,0.14)' },
+  };
+
+  const SX_IMG = {
+    cannabis: "Images/drug-explorer/cannabis.png",
+    spice: "Images/drug-explorer/spice.png",
+    nitrous: "Images/drug-explorer/nitrous.png",
+    ketamine: "Images/drug-explorer/ketamine.png",
+    cocaine: "Images/drug-explorer/cocaine.png",
+    crack: "Images/drug-explorer/crack.png",
+    mdma: "Images/drug-explorer/mdma.png",
+    alcohol: "Images/drug-explorer/alcohol.png",
+    benzo: "Images/drug-explorer/benzo.png",
+    opioidimg: "Images/drug-explorer/opioid.png",
+    mushroom: "Images/drug-explorer/mushroom.png",
+    heroin: "Images/drug-explorer/heroin.png",
+    vape: "Images/drug-explorer/vape.png",
+    cigarette: "Images/drug-explorer/cigarette.png",
+  };
+
+  const SX_DATA = [{"id": "cannabis", "name": "Cannabis", "street": "Weed, skunk, bud, grass", "cat": "cannabinoid", "img": SX_IMG.cannabis, "big": true, "pdf": "resources/cannabis-fact-sheet.pdf", "taken": "Usually smoked, sometimes eaten (edibles) or vaped.", "shortTerm": "Relaxation or a \"high\", but also anxiety, paranoia, a racing heart, and slower reactions.", "longTerm": "Regular teenage use is linked to a higher risk of anxiety, depression, and (more rarely) psychosis — especially with the strong \"skunk\" varieties common in the UK now.", "harm": "Cannabis is a Class B drug. Hits harder and more unpredictably mixed with alcohol — reactions stay slower for hours after, so driving or cycling while high is a real risk.", "source": "Source: FRANK (talktofrank.com), UK Misuse of Drugs Act 1971"}, {"id": "spice", "name": "Spice", "street": "Synthetic cannabinoids, K2, black mamba", "cat": "cannabinoid", "img": SX_IMG.spice, "big": true, "pdf": "resources/spice-fact-sheet.pdf", "taken": "Usually soaked into vape liquid or sprayed onto herbal mixtures, then vaped or smoked.", "shortTerm": "Effects are unpredictable — anything from a relaxed \"high\" to vomiting, seizures, or sudden collapse.", "longTerm": "Because strength varies wildly batch to batch, repeated use carries a much higher risk of severe dependence and psychiatric episodes than natural cannabis.", "harm": "A 2025 University of Bath study found spice in roughly 1 in 6 vapes confiscated from English secondary schools — often sold online as \"THC\" vape liquid, so pupils are vaping it without knowing. Synthetic cannabinoids are controlled drugs in the UK.", "source": "Source: University of Bath (Pudney et al., 2025), College of Policing"}, {"id": "nitrous", "name": "Nitrous oxide", "street": "NOS, laughing gas, balloons", "cat": "dissociative", "img": SX_IMG.nitrous, "pdf": "resources/nitrous-oxide-fact-sheet.pdf", "taken": "Inhaled from a balloon, filled from a canister.", "shortTerm": "A few seconds of lightheaded euphoria and giggling, then it wears off fast.", "longTerm": "Heavy, repeated use can damage nerves by depleting vitamin B12 — causing numbness, tingling, and trouble walking, sometimes permanently.", "harm": "Nitrous oxide has been a Class C drug since November 2023 — possession can mean up to 2 years in prison, supply up to 14. Inhaling straight from a canister (not a balloon) can also freeze your throat or starve your brain of oxygen.", "source": "Source: FRANK, gov.uk (Misuse of Drugs Act 1971 Amendment 2023)"}, {"id": "ketamine", "name": "Ketamine", "street": "Ket, Special K, donkey dust", "cat": "dissociative", "img": SX_IMG.ketamine, "pdf": "resources/ketamine-fact-sheet.pdf", "taken": "Usually snorted, sometimes swallowed.", "shortTerm": "A dream-like, floating, detached feeling (the \"k-hole\") — but also confusion, nausea, and a faster heartbeat.", "longTerm": "Frequent heavy use is strongly linked to serious — sometimes irreversible — bladder and urinary tract damage, a growing concern among UK doctors. It can also affect memory.", "harm": "Ketamine is a Class B drug — up to 5 years for possession, 14 for supply. UK use has more than tripled among under-25s in recent years, which is why it stays under active government review.", "source": "Source: DrugWise, ACMD Ketamine Review (2026), gov.uk"}, {"id": "cocaine", "name": "Cocaine", "street": "Coke, charlie, snow", "cat": "stimulant", "img": SX_IMG.cocaine, "pdf": "resources/cocaine-fact-sheet.pdf", "taken": "Usually snorted, sometimes rubbed on gums or injected.", "shortTerm": "A short, intense burst of confidence and energy, then a comedown — low mood, exhaustion, irritability.", "longTerm": "Strains the heart over time; regular snorting can damage the lining and septum of the nose.", "harm": "Cocaine is a Class A drug. Mixed with alcohol it forms cocaethylene, a chemical more toxic to your heart than either drug alone — and cocaine-related deaths have been rising across England.", "source": "Source: FRANK, ONS drug-related deaths statistics"}, {"id": "crack", "name": "Crack cocaine", "street": "Crack, rock, stone", "cat": "stimulant", "img": SX_IMG.crack, "pdf": "resources/crack-cocaine-fact-sheet.pdf", "taken": "Smoked, usually in a pipe.", "shortTerm": "An intense but very short high (minutes), followed by a strong urge to use again.", "longTerm": "Because the high is so short, it carries a higher risk of frequent, compulsive use than powder cocaine.", "harm": "Crack is a Class A drug. Smoking anything hot can burn your lips and airway, and using alone makes it harder to get help if something goes wrong.", "source": "Source: FRANK, DrugWise"}, {"id": "mdma", "name": "MDMA", "street": "Ecstasy, pills, mandy, molly", "cat": "stimulant", "img": SX_IMG.mdma, "pdf": "resources/mdma-fact-sheet.pdf", "taken": "Swallowed as a pill or powder/crystal.", "shortTerm": "Euphoria, warmth towards others, lots of energy — but also jaw clenching, overheating, dehydration risk.", "longTerm": "Can affect mood and memory for days after (the \"comedown\"); regular heavy use is linked to longer-term low mood.", "harm": "MDMA is a Class A drug. Strength varies hugely batch to batch — at clubs or festivals, sipping water steadily and taking breaks from dancing matters, since both overheating and drinking too much water too fast are real risks.", "source": "Source: FRANK, The Loop drug-safety testing data"}, {"id": "vape", "name": "Vaping", "street": "Vapes, e-cigs, disposables, elf bars", "cat": "stimulant", "img": SX_IMG.vape, "pdf": "resources/vaping-fact-sheet.pdf", "taken": "Inhaled as a vapor — flavoured e-liquid (usually containing nicotine) heated by a small battery-powered device.", "shortTerm": "A head rush and buzz from the nicotine hit, but coughing, throat irritation and dizziness are common for new users.", "longTerm": "Nicotine is highly addictive and can hook young people fast, even if they have never smoked. The long-term lung effects of vaping are still not fully known.", "harm": "In England, a quarter of 11–15 year-olds have tried vaping and 9% vape regularly — unchanged since 2021 despite under-18 sales rules. From 29 October 2026 the legal age of sale for all vapes and nicotine products is 18 UK-wide, with proxy-buying for under-18s now also an offence, and single-use disposable vapes have been banned since June 2025. Some vapes bought online as \"THC\" have also been found to actually contain the far more dangerous synthetic drug Spice — see Spice.", "source": "Source: NHS England/NHS Digital (2023 survey), gov.uk (Tobacco and Vapes Act 2026)"}, {"id": "cigarette", "name": "Cigarettes", "street": "Fags, smokes, cigs, tabs", "cat": "stimulant", "img": SX_IMG.cigarette, "pdf": "resources/cigarettes-fact-sheet.pdf", "taken": "Smoked — burning tobacco rolled in paper, inhaled.", "shortTerm": "A quick nicotine hit and mild buzz, but also coughing, a raised heart rate, and short-term breathlessness.", "longTerm": "Smoking damages the lungs and heart over years and remains the single biggest preventable cause of cancer, heart disease and lung disease in the UK.", "harm": "Youth smoking is at its lowest recorded level — just 3% of 11–15 year-olds in England currently smoke, and 1% smoke regularly — but tobacco is the most addictive legal drug most people ever try. From 1 January 2027, it will be illegal to ever sell tobacco to anyone born on or after 1 January 2009, creating the UK’s first \"smoke-free generation\".", "source": "Source: NHS England/NHS Digital (2023 survey), gov.uk (Tobacco and Vapes Act 2026)"}, {"id": "alcohol", "name": "Alcohol", "street": "Drink, booze", "cat": "depressant", "img": SX_IMG.alcohol, "big": true, "pdf": "resources/alcohol-fact-sheet.pdf", "taken": "Drunk — beer, wine, spirits.", "shortTerm": "Lowers inhibitions and slows reactions; in larger amounts, impairs judgement, coordination and memory.", "longTerm": "Regular heavy drinking is linked to liver disease, several cancers, and poor mental health.", "harm": "Legal from 18, but 37% of 11–15 year-olds in England say they’ve already tried alcohol. Combined with other depressants (including some prescribed medicines), it raises the risk of passing out or breathing problems.", "source": "Source: NHS Digital, Smoking, Drinking and Drug Use among Young People in England"}, {"id": "benzo", "name": "Street benzos", "street": "\"Xanax\", \"Valium\", bars, blues", "cat": "depressant", "img": SX_IMG.benzo, "pdf": "resources/street-benzos-fact-sheet.pdf", "taken": "Swallowed as tablets, usually bought online or through social media rather than a UK prescription.", "shortTerm": "A calm, drowsy, \"numb\" feeling — but combined with alcohol or opioids, a real risk of passing out or slowed breathing.", "longTerm": "Dependence can build quickly, and stopping suddenly without medical support can be dangerous.", "harm": "Xanax isn’t prescribed on the NHS, so almost all of it in the UK is counterfeit. Testing has repeatedly found fake \"Xanax\" and \"Valium\" pills contain unknown, far stronger substances — including nitazenes, up to 1000x stronger than heroin — and these fakes are a growing cause of teenage deaths.", "source": "Source: UK Health Security Agency, BMJ safety alert, ITV News investigation"}, {"id": "opioid", "name": "Prescription opioids", "street": "Codeine, tramadol, \"percs\"", "cat": "opioid", "img": SX_IMG.opioidimg, "pdf": "resources/prescription-opioids-fact-sheet.pdf", "taken": "Swallowed as tablets, often from leftover or shared prescriptions.", "shortTerm": "Pain relief and a warm, drowsy feeling — but also slowed breathing, confusion, and constipation.", "longTerm": "The body adapts fast; dependence can build within weeks of regular use, even from a doctor’s prescription.", "harm": "Mixing with alcohol or sleeping tablets can slow breathing dangerously. Fake versions bought online have also been found laced with nitazenes, linked to 278 deaths across the UK in a single year.", "source": "Source: FRANK, BBC/ITV reporting on fake-medicine seizures"}, {"id": "heroin", "name": "Heroin", "street": "Smack, brown, gear, H", "cat": "opioid", "img": SX_IMG.heroin, "pdf": "resources/heroin-fact-sheet.pdf", "taken": "Usually smoked (\"chasing the dragon\") or injected.", "shortTerm": "Intense warmth, relaxation and pain relief, followed by drowsiness — but also slowed, sometimes dangerously shallow breathing.", "longTerm": "People dependent on heroin are around ten times more likely to die early than the general population; UK heroin-related deaths have more than doubled since 2012.", "harm": "Heroin is a Class A drug. The risk has grown further as cheaper synthetic opioids called nitazenes — some far stronger than heroin — increasingly turn up mixed into or sold as it; 15 synthetic opioids were added to Class A in May 2024. Mixing with alcohol or other depressants sharply raises overdose risk.", "source": "Source: Royal College of Psychiatrists, FRANK, gov.uk (Misuse of Drugs Act 1971)"}, {"id": "mushroom", "name": "Magic mushrooms", "street": "Shrooms, liberty caps, mushies", "cat": "psychedelic", "img": SX_IMG.mushroom, "pdf": "resources/magic-mushrooms-fact-sheet.pdf", "taken": "Eaten fresh or dried, or brewed as a tea.", "shortTerm": "Altered perception of colour, sound and time, and euphoria — but also confusion, anxiety, or a frightening \"bad trip\".", "longTerm": "Not considered physically addictive, but can trigger lasting anxiety or, rarely, psychosis in people prone to it. Effects can’t be dosed accurately, so a trip can turn overwhelming with no warning.", "harm": "Despite growing medical research into treating depression, magic mushrooms (fresh or dried) are Class A in the UK — the same legal category as heroin and crack. Possession alone can mean up to 7 years in prison.", "source": "Source: FRANK, UK Misuse of Drugs Act 1971"}];
+
+  const SX_ROTATIONS = [-2.2, 1.6, -1.1, 2.4, -2.8, 1.2, -1.6, -1.9, 2.1, 2.0, -1.3, 1.8, -2.0, 1.4];
+
+  function sxRender() {
+    const legend = document.getElementById('sxLegend');
+    legend.innerHTML = Object.values(SX_CATS).map(c =>
+      `<span class="sx-legend-item"><span class="sx-legend-dot" style="background:${c.color}"></span>${c.label}</span>`
+    ).join('');
+
+    const grid = document.getElementById('sxGrid');
+    grid.innerHTML = '';
+    SX_DATA.forEach((d, i) => {
+      const c = SX_CATS[d.cat];
+      const tile = document.createElement('button');
+      tile.className = 'sx-tile' + (d.big ? ' sx-size-lg' : '');
+      tile.style.setProperty('--sx-cat-color', c.color);
+      tile.style.setProperty('--sx-cat-tint', c.tint);
+      tile.style.setProperty('--sx-tile-rot', (d.big ? SX_ROTATIONS[i] * 0.5 : SX_ROTATIONS[i]) + 'deg');
+      tile.style.animationDelay = (i * 0.045) + 's';
+      tile.innerHTML = d.big ? `
+        <span class="sx-tile-badge"><img src="${d.img}" alt="" aria-hidden="true"></span>
+        <span class="sx-tile-text">
+          <span class="sx-tile-name">${d.name}</span>
+          <span class="sx-tile-cat">${c.label}</span>
+        </span>
+      ` : `
+        <span class="sx-tile-badge"><img src="${d.img}" alt="" aria-hidden="true"></span>
+        <span class="sx-tile-name">${d.name}</span>
+        <span class="sx-tile-cat">${c.label}</span>
+      `;
+      tile.addEventListener('mouseenter', sxPlayHoverSound);
+      tile.addEventListener('focus', sxPlayHoverSound);
+      tile.addEventListener('click', () => { sxPlayOpenSound(); sxOpenCard(d); });
+      grid.appendChild(tile);
+    });
+  }
+
+  let sxAudioCtx = null;
+  let sxSoundOn = true;
+
+  function sxEnsureAudio() {
+    if (!sxAudioCtx) sxAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (sxAudioCtx.state === 'suspended') sxAudioCtx.resume();
+  }
+
+  function sxBlip(freqStart, freqEnd, duration, type, vol) {
+    if (!sxSoundOn) return;
+    try {
+      sxEnsureAudio();
+      const t0 = sxAudioCtx.currentTime;
+      const osc = sxAudioCtx.createOscillator();
+      const gain = sxAudioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freqStart, t0);
+      osc.frequency.exponentialRampToValueAtTime(freqEnd, t0 + duration);
+      gain.gain.setValueAtTime(vol, t0);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+      osc.connect(gain).connect(sxAudioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + duration);
+    } catch (e) { /* audio unsupported, fail silently */ }
+  }
+
+  function sxPlayOpenSound() { sxBlip(460, 760, 0.16, 'triangle', 0.07); }
+  function sxPlayCloseSound() { sxBlip(520, 300, 0.12, 'sine', 0.06); }
+
+  let sxLastHoverAt = 0;
+  function sxPlayHoverSound() {
+    const now = performance.now();
+    if (now - sxLastHoverAt < 90) return;
+    sxLastHoverAt = now;
+    sxBlip(680, 720, 0.05, 'sine', 0.03);
+  }
+
+  document.getElementById('sxSoundToggle').addEventListener('click', (e) => {
+    sxSoundOn = !sxSoundOn;
+    e.target.innerHTML = sxSoundOn ? '&#128266; Sound on' : '&#128263; Sound off';
+    e.target.setAttribute('aria-pressed', String(sxSoundOn));
+    if (sxSoundOn) { sxEnsureAudio(); sxBlip(600, 700, 0.08, 'sine', 0.05); }
+  });
+
+  let sxLastFocused = null;
+
+  function sxOpenCard(d) {
+    const c = SX_CATS[d.cat];
+    sxLastFocused = document.activeElement;
+    const card = document.getElementById('sxCard');
+    card.style.setProperty('--sx-cat-color', c.color);
+    card.style.setProperty('--sx-cat-tint', c.tint);
+    document.getElementById('sxCardBody').innerHTML = `
+      <div class="sx-card-head" style="background:${c.hex}">
+        <span class="sx-card-badge"><img src="${d.img}" alt="" aria-hidden="true"></span>
+        <span class="sx-card-cat">${c.label}</span>
+        <h2>${d.name}</h2>
+        <p class="sx-street">Also called: ${d.street}</p>
+      </div>
+      <div class="sx-card-body">
+        <div class="sx-card-section"><h3>How it's taken</h3><p>${d.taken}</p></div>
+        <div class="sx-card-section"><h3>Short-term effects</h3><p>${d.shortTerm}</p></div>
+        <div class="sx-card-section"><h3>Longer-term risks</h3><p>${d.longTerm}</p></div>
+        <div class="sx-card-section">
+          <h3>Worth knowing</h3>
+          <div class="sx-card-harm">${d.harm}</div>
+          <p class="sx-card-source">${d.source}</p>
+        </div>
+        <div class="sx-card-actions">
+          <a class="sx-card-link" href="get-support.html">Talk to someone &rarr;</a>
+          <a class="sx-card-link sx-secondary" href="${d.pdf}" download>&darr; Download fact sheet (PDF)</a>
+        </div>
+      </div>
+    `;
+    document.getElementById('sxScrim').classList.add('open');
+    document.getElementById('sxCardClose').focus();
+  }
+
+  function sxCloseCard() {
+    sxPlayCloseSound();
+    document.getElementById('sxScrim').classList.remove('open');
+    if (sxLastFocused) sxLastFocused.focus();
+  }
+
+  document.getElementById('sxCardClose').addEventListener('click', sxCloseCard);
+  document.getElementById('sxScrim').addEventListener('click', (e) => { if (e.target.id === 'sxScrim') sxCloseCard(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sxCloseCard(); });
+
+  sxRender();
+  </script>
+
+  <script>
+    function dismissCrisisBar() {
+      document.getElementById('crisisBar').style.display = 'none';
+      document.documentElement.style.setProperty('--bar-height', '0px');
+      sessionStorage.setItem('crisisBarDismissed', '1');
+    }
+    if (sessionStorage.getItem('crisisBarDismissed')) {
+      document.getElementById('crisisBar').style.display = 'none';
+      document.documentElement.style.setProperty('--bar-height', '0px');
+    }
+    function quickExit() { window.location.replace('https://www.google.com'); }
+
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    function toggleAboutMobile(btn) {
+      const s = document.getElementById('mobileAboutMenu');
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      s.classList.toggle('open', !open);
+    }
+    function toggleGetHelpMobile(btn) {
+      const s = document.getElementById('mobileGetHelpMenu');
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      s.classList.toggle('open', !open);
+    }
+    function toggleResourcesMobile(btn) {
+      const s = document.getElementById('mobileResourcesMenu');
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      s.classList.toggle('open', !open);
+    }
+    (function () {
+      document.querySelectorAll('.nav-links .nav-dropdown-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          var li = trigger.closest('.nav-has-dropdown');
+          var isOpen = li.classList.contains('force-open');
+          document.querySelectorAll('.nav-has-dropdown.force-open').forEach(function (el) { el.classList.remove('force-open'); });
+          if (!isOpen) { li.classList.add('force-open'); }
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.nav-has-dropdown')) {
+          document.querySelectorAll('.nav-has-dropdown.force-open').forEach(function (el) { el.classList.remove('force-open'); });
+        }
+      });
+    }());
+  </script>
+  <script>
+  (function(){
+    var t=[];
+    document.querySelectorAll(".nav-has-dropdown").forEach(function(li,i){
+      t[i]=null;
+      li.addEventListener("mouseenter",function(){clearTimeout(t[i]);li.classList.add("nav-js-open");});
+      li.addEventListener("mouseleave",function(){t[i]=setTimeout(function(){li.classList.remove("nav-js-open");},250);});
+    });
+    document.addEventListener("click",function(e){
+      if(!e.target.closest(".nav-has-dropdown")){
+        document.querySelectorAll(".nav-has-dropdown.nav-js-open").forEach(function(el){el.classList.remove("nav-js-open");});
+      }
+    });
+  }());
+  </script>
+<script src="readability.js" defer></script>
+
+</body>
+</html>
