@@ -411,7 +411,7 @@
   opacity: 0;
   --sx-tile-rot: 0deg;
   transform: translateY(14px) scale(0.96) rotate(var(--sx-tile-rot));
-  animation: sxTileIn 0.5s cubic-bezier(.22,1,.36,1) forwards;
+  animation: sxTileIn 0.5s cubic-bezier(.22,1,.36,1) forwards, sxPulse var(--sx-pd, 0.8s) ease-in-out 2;
   transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease, border-color 0.2s ease, z-index 0s;
   font-family: var(--font-sans);
 }
@@ -426,6 +426,7 @@
   z-index: 2;
 }
 .sx-tile:active { transform: translateY(-1px) scale(0.99) rotate(0deg); }
+@keyframes sxPulse { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
 @keyframes sxTileIn { to { opacity: 1; transform: translateY(0) scale(1) rotate(var(--sx-tile-rot)); } }
 
 .sx-tile.sx-size-lg {
@@ -460,7 +461,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sx-tile { animation: none; opacity: 1; transform: none; transition: none; }
+  .sx-tile { animation: none !important; opacity: 1; transform: none; transition: none; }
   .sx-tile:hover, .sx-tile:focus-visible, .sx-tile:active { transform: none; }
   .sx-card { animation: none; }
 }
@@ -828,7 +829,9 @@
       tile.style.setProperty('--sx-cat-color', c.color);
       tile.style.setProperty('--sx-cat-tint', c.tint);
       tile.style.setProperty('--sx-tile-rot', (d.big ? SX_ROTATIONS[i] * 0.5 : SX_ROTATIONS[i]) + 'deg');
-      tile.style.animationDelay = (i * 0.045) + 's';
+      const inDelay = i * 0.045;
+      tile.style.animationDelay = inDelay + 's, ' + (inDelay + 0.6 + Math.random() * 1.4).toFixed(2) + 's';
+      tile.style.setProperty('--sx-pd', (0.6 + Math.random() * 0.5).toFixed(2) + 's');
       tile.innerHTML = d.big ? `
         <span class="sx-tile-badge"><img src="${d.img}" alt="" aria-hidden="true"></span>
         <span class="sx-tile-text">
@@ -890,6 +893,13 @@
     e.target.setAttribute('aria-pressed', String(sxSoundOn));
     if (sxSoundOn) { sxEnsureAudio(); sxBlip(600, 700, 0.08, 'sine', 0.05); }
   });
+
+  // Browsers block audio until the first user gesture, so unlock on the earliest one.
+  ['pointerdown','touchstart','keydown','click'].forEach(ev =>
+    window.addEventListener(ev, function unlock() {
+      if (sxSoundOn) { try { sxEnsureAudio(); } catch (e) {} }
+      ['pointerdown','touchstart','keydown','click'].forEach(x => window.removeEventListener(x, unlock, true));
+    }, true));
 
   let sxLastFocused = null;
 
