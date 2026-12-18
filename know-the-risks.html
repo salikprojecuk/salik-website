@@ -501,6 +501,10 @@
 .sx-card-link.sx-secondary { background: transparent; color: var(--sx-ink); border: 2px solid var(--sx-line); }
 .sx-card-link.sx-secondary:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
 
+@keyframes sxHint { 0%,100% { box-shadow: 0 0 0 0 rgba(180,90,10,0.45); } 50% { box-shadow: 0 0 0 7px rgba(180,90,10,0); } }
+.sx-sound-toggle.sx-needs-unlock { border-color: #B34F0A; animation: sxHint 1.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sx-sound-toggle.sx-needs-unlock { animation: none; } }
+
 /* ── Compact layout: get the tiles above the fold ── */
 .page-hero-inner { padding: 14px 2rem 16px; }
 .page-hero-eyebrow { margin-bottom: 0.4rem; }
@@ -852,6 +856,13 @@
 
   let sxAudioCtx = null;
   let sxSoundOn = true;
+  let sxUnlocked = false;
+  function sxSyncToggle() {
+    const t = document.getElementById('sxSoundToggle');
+    t.innerHTML = !sxSoundOn ? '&#128263; Sound off' : (sxUnlocked ? '&#128266; Sound on' : '&#128266; Tap anywhere to hear sound');
+    t.setAttribute('aria-pressed', String(sxSoundOn));
+    t.classList.toggle('sx-needs-unlock', sxSoundOn && !sxUnlocked);
+  }
 
   function sxEnsureAudio() {
     if (!sxAudioCtx) sxAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -888,18 +899,25 @@
   }
 
   document.getElementById('sxSoundToggle').addEventListener('click', (e) => {
+    if (!sxUnlocked) return; // first tap just unlocks audio and leaves sound on
     sxSoundOn = !sxSoundOn;
-    e.target.innerHTML = sxSoundOn ? '&#128266; Sound on' : '&#128263; Sound off';
-    e.target.setAttribute('aria-pressed', String(sxSoundOn));
+    sxSyncToggle();
     if (sxSoundOn) { sxEnsureAudio(); sxBlip(600, 700, 0.08, 'sine', 0.05); }
   });
 
   // Browsers block audio until the first user gesture, so unlock on the earliest one.
   ['pointerdown','touchstart','keydown','click'].forEach(ev =>
     window.addEventListener(ev, function unlock() {
-      if (sxSoundOn) { try { sxEnsureAudio(); } catch (e) {} }
       ['pointerdown','touchstart','keydown','click'].forEach(x => window.removeEventListener(x, unlock, true));
+      if (sxUnlocked) return;
+      sxUnlocked = true;
+      try { sxEnsureAudio(); } catch (e) {}
+      sxSyncToggle();
+      sxBlip(600, 760, 0.1, 'sine', 0.05);
     }, true));
+  // Try now in case the browser already allows audio (e.g. returning visitor)
+  try { sxEnsureAudio(); if (sxAudioCtx.state === 'running') sxUnlocked = true; } catch (e) {}
+  sxSyncToggle();
 
   let sxLastFocused = null;
 
